@@ -17,7 +17,7 @@ def add_padding(pil_img, top, right, bottom, left, color=(0,0,0)):
     result.paste(pil_img, (left, top))
     return result
 
-def get_aligned_face(image_path, rgb_pil_image=None):
+def get_aligned_face(image_path, rgb_pil_image=None, limit=1):
     if rgb_pil_image is None:
         img = Image.open(image_path).convert('RGB')
     else:
@@ -25,13 +25,14 @@ def get_aligned_face(image_path, rgb_pil_image=None):
         img = rgb_pil_image
     # find face
     try:
-        bboxes, faces = mtcnn_model.align_multi(img, limit=1)
-        face = faces[0]
+        bboxes, faces = mtcnn_model.align_multi(img, limit=limit)
+        # face = faces[0]
     except Exception as e:
         print('Face detection Failed due to error.')
         print(e)
         face = None
+        bboxes = None
 
-    return face
+    return faces, bboxes
 
 
